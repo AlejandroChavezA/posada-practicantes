@@ -1,4 +1,4 @@
-/* Posada de Practicantes: una sola página con rutas por hash. Los datos viven en api.php (SQLite). */
+/* Posada de Practicantes: una sola página con rutas por hash. Los datos viven en Supabase (supabase/posada.sql). */
 (() => {
   'use strict';
 
@@ -19,16 +19,21 @@
   let yo = guardado.leer('posada-yo');           // { id, codigo, nombre } de quien usa este teléfono
   let pinAdmin = (() => { try { return sessionStorage.getItem('posada-pin') || ''; } catch { return ''; } })();
 
+  /* Todas las acciones van a la función public.posada de Supabase (ver supabase/posada.sql).
+     Responde JSON; los errores llegan como { error, status } con el mismo formato que tenía api.php. */
+  const CFG = window.POSADA_CONFIG || {};
   async function api(accion, datos, admin = false) {
-    const op = datos === undefined ? {} : {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(admin ? { 'X-Admin-Pin': pinAdmin } : {}) },
-      body: JSON.stringify(datos),
-    };
     let r;
-    try { r = await fetch(`api.php?accion=${accion}`, op); } catch { throw new Error('Sin conexión. Revisa tu internet e intenta de nuevo.'); }
-    const j = await r.json().catch(() => ({ error: 'El servidor respondió algo raro. Intenta de nuevo.' }));
-    if (!r.ok) throw Object.assign(new Error(j.error || 'Algo salió mal.'), { status: r.status });
+    try {
+      r = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/posada`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: CFG.supabaseKey },
+        body: JSON.stringify({ accion, datos: datos ?? {}, pin: admin ? pinAdmin : null }),
+      });
+    } catch { throw new Error('Sin conexión. Revisa tu internet e intenta de nuevo.'); }
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j) throw Object.assign(new Error('El servidor respondió algo raro. Intenta de nuevo.'), { status: r.status });
+    if (j.error) throw Object.assign(new Error(j.error), { status: j.status || 422 });
     return j;
   }
 

@@ -1,3 +1,3 @@
-datos/*.sqlite*
-config.local.php
 .DS_Store
+# Base SQLite de la versión PHP (ya no se usa)
+datos/

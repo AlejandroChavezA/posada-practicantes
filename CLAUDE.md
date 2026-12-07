@@ -4,48 +4,49 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Qué es
 
-Una página sencilla para organizar una posada: invitación, lugar y fecha, intercambio de tazas (amigo secreto, el «sorteo») y la lista de quién lleva qué a la comida, con cupo por categoría. No tiene framework, paso de build, dependencias ni pruebas. El código, los comentarios, los identificadores, los textos de la interfaz y los nombres de las acciones de la API están en español (es-MX); el código nuevo debe seguir igual.
+Una página sencilla para organizar una posada: invitación, lugar y fecha, intercambio de tazas (amigo secreto, el «sorteo», con ruleta) y la lista de quién lleva qué a la comida, con cupo por categoría. No tiene framework, paso de build, dependencias ni pruebas. El código, los comentarios, los identificadores, los textos de la interfaz y los nombres de las acciones de la API están en español (es-MX); el código nuevo debe seguir igual.
+
+El frontend es estático y se publica con GitHub Pages desde `docs/` (rama `main`, carpeta `/docs`). El backend es Supabase: tablas y lógica en `supabase/posada.sql`. La primera versión usaba PHP + SQLite; quedó en el primer commit del historial.
 
 ## Comandos
 
 ```bash
-php -S 0.0.0.0:8000 -t public                     # correr (PHP 8.1+ con pdo_sqlite)
-POSADA_PIN=mi-pin php -S 0.0.0.0:8000 -t public   # cambiar el PIN de organización (por defecto 2412)
-php -l public/api.php                             # revisar sintaxis (no hay linter ni pruebas)
-curl -s 'localhost:8000/api.php?accion=estado'    # prueba rápida de la API
+python3 -m http.server 8000 -d docs     # correr local (usa la misma base de Supabase que producción)
+node --check docs/app.js                # revisar sintaxis (no hay linter ni pruebas)
+# probar la API directo (URL y clave en docs/config.js):
+curl -s "$URL/rest/v1/rpc/posada" -H "apikey: $KEY" -H 'Content-Type: application/json' -d '{"accion":"estado"}'
 ```
 
-La vista de organización está en `#admin`. El PIN sale de `config.php`, que toma primero `config.local.php` (no se sube a git), luego `POSADA_PIN` y al final el valor por defecto.
+Los cambios a `supabase/posada.sql` se aplican pegando el archivo completo en el SQL Editor de Supabase: es idempotente (`create table if not exists`, `create or replace function`, datos iniciales con `on conflict do nothing`). El PIN de organización se guarda como hash bcrypt en `posada_interno.ajustes` y se cambia con `select posada_interno.cambiar_pin('…')` desde el SQL Editor. No lo escribas en ningún archivo del repo.
 
 ## Arquitectura
 
-Son tres archivos en `public/`, más `config.php` en la raíz:
-
-- **`public/api.php`**: todo el backend en un archivo. Las peticiones son `api.php?accion=<nombre>` y siempre responden JSON. `estado` es GET; todas las demás acciones son POST con cuerpo JSON. Las acciones `admin_*` exigen el encabezado `X-Admin-Pin`. El `switch ($accion)` del final reparte las peticiones. `responder()` y `fallar()` son de tipo `never` y hacen `exit`, así que lo que sigue nunca se ejecuta. Si `fallar()` ocurre dentro de una transacción, SQLite descarta lo no confirmado al cerrarse la conexión.
-- **`public/app.js`**: un solo IIFE. La página cambia de vista según `location.hash`, con el mapa `rutas` (`clave → [título, funciónVista]`). Cada función `vista*()` reconstruye `#vista` con plantillas de texto en `innerHTML` y luego conecta sus eventos. Todo dato del usuario que se interpole **debe** pasar por `esc()`. `api(accion, datos, admin)` envuelve a fetch: sin `datos` hace GET, y con `admin=true` manda el encabezado del PIN. `recargar()` vuelve a pedir `estado` y repinta el dock inferior (cuenta regresiva y botón «Me apunto»/«Mi registro»).
-- **`public/estilos.css`**: los tokens de diseño viven en `:root`. La estética es de cartel de posada: marco rojo alrededor de la página, papel crema, Abril Fatface (solo tiene peso 400; no le pongas negritas) para títulos y cifras, y Oswald condensada para todo lo demás. Ambas fuentes están alojadas en `public/fonts/`. El dock es una franja roja con la cuenta regresiva entre viñetas. No hay modo oscuro y nada se carga de un CDN.
-- **`public/index.html`**: el esqueleto (encabezado, `<main id="vista">`, dock) y un sprite SVG en línea. Los íconos son `<symbol id="i-*">` y en JS se usan con `ic('nombre')`. También está el destello decorativo (`#destello`).
-- **`public/img/`**: ilustraciones de Santa en PNG transparente, recortadas de imágenes que dio el usuario y repintadas al rojo de la página (#B3202C) para que se vean bien sobre el crema. Sobre fondo rojo no se ven: ponlas sobre crema o papel.
-- **La invitación** (`vistaInvitacion`, ruta `#inicio`) es la página principal y junta casi todo: el cartel, los enlaces a las únicas dos páginas aparte (`#tazas` y `#comida`), «Lugar y fecha» y «Quién va». Las rutas viejas `#invitacion`, `#lugar` y `#lista` están en `alias` y llevan ahí (las dos últimas hacen scroll a su sección). `#registro`, `#mi` y `#admin` siguen siendo pantallas propias. El cartel se arma así: `tituloCartel()` parte el título del evento («Posada» arriba, conectores chicos y palabras de más de 7 letras en dos renglones), y `chispas()` reparte los destellos. `faltan()` calcula cuánto falta para el evento y lo usa el dock. Los contadores grandes se arman con `htmlContador({ tit, hasta, pie, img, fin, chico })`: guardan la fecha objetivo en `data-hasta` y `pintarContador()` los actualiza todos (cada 10 s, junto con el dock). Hay uno para la posada y otro para el cierre de tazas (`cierreTazas()`, que es `limite_tazas` a las 23:59:59); el de tazas sale en la invitación solo mientras `tazasAbiertas()`, y en la página de tazas hasta que se hace el sorteo.
+- **`supabase/posada.sql`**: las tablas viven en el esquema `posada_interno`, que la API de Supabase no expone, con RLS activado y sin políticas. La página solo puede llamar a `public.posada(accion, datos, pin)` (security definer), que hace lo que antes hacía `api.php`: un `case accion` con las acciones públicas `estado`, `registrar`, `mi`, `actualizar` y `baja`, y las de organización `admin_*`, que exigen `pin`. Siempre devuelve jsonb; los errores salen como `{error, status}` con HTTP 200. Las validaciones usan `posada_interno.fallar(mensaje, estado)`, que lanza SQLSTATE `PP<estado>`; el bloque `exception` del final lo convierte en `{error, status}` y deshace lo escrito. La autenticación (`intento()`) va **antes** de ese bloque, para que los intentos fallidos se guarden: 8 seguidos bloquean 10 minutos. Si agregas una función ayudante, no la expongas: va en `posada_interno` y los `revoke` del final le quitan permisos a `anon`. Si agregas una acción, mantén `where` en todos los `update`/`delete` (Supabase puede rechazar los que no lo tienen).
+- **`docs/config.js`**: URL de Supabase y clave publishable/anon. Son públicas por diseño.
+- **`docs/app.js`**: un solo IIFE. `api(accion, datos, admin)` hace POST a `/rest/v1/rpc/posada` con `{accion, datos, pin}` y lanza un Error con `status` si la respuesta trae `error`. La página cambia de vista según `location.hash`, con el mapa `rutas` (`clave → [título, funciónVista]`). Cada función `vista*()` reconstruye `#vista` con plantillas de texto en `innerHTML` y luego conecta sus eventos. Todo dato del usuario que se interpole **debe** pasar por `esc()`. `recargar()` vuelve a pedir `estado` y repinta el dock inferior (cuenta regresiva y botón «Me apunto»/«Mi registro»).
+- **`docs/estilos.css`**: los tokens de diseño viven en `:root`. La estética es de cartel de posada: marco rojo alrededor de la página, papel crema, Abril Fatface (solo tiene peso 400; no le pongas negritas) para títulos y cifras, y Oswald condensada para todo lo demás. Ambas fuentes están alojadas en `docs/fonts/`. El dock es una franja roja con la cuenta regresiva. No hay modo oscuro y nada se carga de un CDN.
+- **`docs/index.html`**: el esqueleto (encabezado, `<main id="vista">`, dock) y un sprite SVG en línea. Los íconos son `<symbol id="i-*">` y en JS se usan con `ic('nombre')`. También está el destello decorativo (`#destello`).
+- **`docs/img/`**: ilustraciones de Santa en PNG transparente, recortadas de imágenes que dio el usuario y repintadas al rojo de la página (#B3202C) para que se vean bien sobre el crema. Sobre fondo rojo no se ven: ponlas sobre crema o papel.
+- **La invitación** (`vistaInvitacion`, ruta `#inicio`) es la página principal y junta casi todo: el cartel, los contadores, los enlaces a las únicas dos páginas aparte (`#tazas` y `#comida`), «Lugar y fecha» y «Quién va». Las rutas viejas `#invitacion`, `#lugar` y `#lista` están en `alias` y llevan ahí (las dos últimas hacen scroll a su sección). `#registro`, `#mi` y `#admin` siguen siendo pantallas propias. El cartel se arma así: `tituloCartel()` parte el título del evento («Posada» arriba, conectores chicos y palabras de más de 7 letras en dos renglones), y `chispas()` reparte los destellos.
+- **Contadores**: `faltan()` calcula cuánto falta para el evento y lo usa el dock. Los contadores grandes se arman con `htmlContador({ tit, hasta, pie, img, fin, chico })`: guardan la fecha objetivo en `data-hasta` y `pintarContador()` los actualiza todos (cada 10 s, junto con el dock). Hay uno para la posada y otro para el cierre de tazas (`cierreTazas()`, que es `limite_tazas` a las 23:59:59). El de tazas sale en la invitación solo mientras `tazasAbiertas()`, y en la página de tazas hasta que se hace el sorteo. Las fechas límite solo avisan, no bloquean.
 - **La ruleta** (`htmlRuleta()` / `enlazarRuleta()`, en «Mi registro») es solo una animación: el resultado ya lo decidió el sorteo y el cliente solo conoce su propio `amigo`. Se arma con hasta 12 nombres del sorteo (sin incluirte a ti) y el giro calcula el ángulo para que el gajo de tu amigo termine bajo la flecha.
 
-### Modelo de datos (SQLite en `datos/posada.sqlite`, fuera de git)
+### Modelo de datos (`posada_interno`)
 
-`db()` crea el esquema con `CREATE TABLE IF NOT EXISTS` y lo llena con datos iniciales la primera vez. No hay migraciones: un cambio de esquema necesita un `ALTER TABLE` protegido dentro de `db()`, o en desarrollo puedes borrar el `.sqlite` local.
-
-- `evento`: tabla clave/valor con los datos del evento. Los valores por defecto están en `EVENTO_INICIAL` y `evento()` los mezcla debajo de lo guardado, así que un dato nuevo necesita su valor por defecto ahí. `sorteo` vale `'0'` o `'1'`. La lista blanca de `admin_evento` (`$campos`) fija el largo máximo de cada campo. `reglas` se guarda aparte para conservar los saltos de línea (`texto()` colapsa los espacios).
-- `categorias`: categorías de comida con `cupo` (0 significa sin límite). `validarCategoria()` hace cumplir el cupo. `admin_categorias` reemplaza la lista completa: las filas que no vienen en la petición se borran.
-- `personas`: asistentes. `codigo` es la clave aleatoria de 4 números que se entrega al apuntarse. `regala_a` es el id de a quién le regala; queda en NULL hasta que se hace el sorteo.
+- `evento`: tabla clave/valor con los datos del evento, sembrada en el script. Un dato nuevo necesita su fila inicial en el `insert … on conflict do nothing` y, si se edita desde Organización, entrar en la lista de `admin_evento` con su largo máximo. `sorteo` vale `'0'` o `'1'`. `reglas` se guarda aparte para conservar los saltos de línea (`texto()` colapsa los espacios).
+- `categorias`: categorías de comida con `cupo` (0 significa sin límite). `validar_categoria()` hace cumplir el cupo. `admin_categorias` reemplaza la lista completa: las filas que no vienen en la petición se borran.
+- `personas`: asistentes. `codigo` es la clave aleatoria de 4 números que se entrega al apuntarse. `regala_a` es el id de a quién le regala; queda en NULL hasta que se hace el sorteo. El nombre es único sin importar mayúsculas.
+- `ajustes` (el hash del PIN) e `intentos` (intentos fallidos por persona o `admin`).
 
 ### Identidad y acceso
 
-No hay cuentas. Al apuntarse, el cliente guarda `{id, codigo, nombre}` en `localStorage['posada-yo']`, y cada acción personal manda `id` + `codigo`, que `personaConClave()` compara con `hash_equals`. Un 403 hace que el cliente olvide la identidad guardada. El PIN de organización se guarda en `sessionStorage['posada-pin']`. `publica()` y `propia()` deciden qué ve cada quien: nunca pongas `codigo`, `pista` ni `regala_a` en `publica()`.
+No hay cuentas. Al apuntarse, el cliente guarda `{id, codigo, nombre}` en `localStorage['posada-yo']`, y cada acción personal manda `id` + `codigo`. Un 403 hace que el cliente olvide la identidad guardada. El PIN de organización se guarda en `sessionStorage['posada-pin']` y viaja en el parámetro `pin`. `publica()` y `propia()` deciden qué ve cada quien: nunca pongas `codigo`, `pista` ni `regala_a` en `publica()`.
 
 ### Regla del sorteo
 
-`admin_sorteo` baraja a todos los que tienen `intercambio = 1` (mínimo 3) en **un solo círculo**: cada quien le regala al siguiente y nadie se toca a sí mismo. `admin_borrar` mantiene el círculo: quien le regalaba a la persona borrada pasa a regalarle a quien ella tenía. Ya dentro del sorteo (`regala_a` no nulo), nadie puede salirse del intercambio ni darse de baja solo; solo la organización puede borrarlo. Respeta estas reglas al tocar esas acciones.
+`admin_sorteo` baraja a todos los que tienen `intercambio` (mínimo 3) en **un solo círculo**: cada quien le regala al siguiente y nadie se toca a sí mismo. `admin_borrar` mantiene el círculo: quien le regalaba a la persona borrada pasa a regalarle a quien ella tenía. Ya dentro del sorteo (`regala_a` no nulo), nadie puede salirse del intercambio ni darse de baja solo; solo la organización puede borrarlo. Respeta estas reglas al tocar esas acciones.
 
 ## Convenciones de interfaz
 
 - Nunca uses `alert`/`confirm`/`prompt`. Los botones destructivos usan `dobleToque(boton, fn)` (se toca dos veces para confirmar) y los avisos salen con `avisar(texto, error)`, un mensaje flotante en `#aviso`.
-- Se usa sobre todo desde celulares en la misma red (`http://192.168.x.x:8000`), así que el diseño va primero para móvil.
+- Se usa sobre todo desde el celular, así que el diseño va primero para móvil.

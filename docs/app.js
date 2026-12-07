@@ -68,11 +68,26 @@
   const fechaLarga = () => fmt({ weekday: 'long', day: 'numeric', month: 'long' });
   const fechaCorta = () => fmt({ weekday: 'short', day: 'numeric', month: 'short' });
   const horaTxt = () => fmt({ hour: 'numeric', minute: '2-digit' });
+  /* Cuánto falta para la posada: { dias, horas, minutos } o { estado: 'empezo' | 'paso' } */
+  function faltan() {
+    const ms = fechaEvento() - new Date();
+    if (isNaN(ms)) return null;
+    if (ms <= 0) return { estado: ms > -6 * 3600000 ? 'empezo' : 'paso' };
+    const min = Math.ceil(ms / 60000);
+    return { dias: Math.floor(min / 1440), horas: Math.floor((min % 1440) / 60), minutos: min % 60 };
+  }
+  const diaTxt = (iso) => (iso ? fmt({ weekday: 'long', day: 'numeric', month: 'long' }, new Date(`${iso}T12:00:00`)) : '');
+  const limiteTxt = () => diaTxt(ev().limite);
+  const limiteTazasTxt = () => diaTxt(ev().limite_tazas);
+  const despuesDelLimite = () => ev().limite && new Date() > new Date(`${ev().limite}T23:59:59`);
+
   function pintarDock() {
-    // La franja de abajo muestra fecha, hora y lugar; la cuenta regresiva vive en el recuadro «Faltan» de la invitación.
+    const f = faltan();
     const cuenta = $('#cuenta'), txt = $('#cuenta-txt');
-    if (isNaN(fechaEvento())) { cuenta.textContent = 'Fecha por confirmar'; txt.textContent = ev().lugar || ''; }
-    else { cuenta.textContent = fechaCorta().replace(/\./g, ''); txt.textContent = [horaTxt(), ev().lugar].filter(Boolean).join(' · '); }
+    if (!f) { cuenta.textContent = '--'; txt.textContent = 'fecha por confirmar'; }
+    else if (f.estado === 'empezo') { cuenta.innerHTML = '<b>¡Ya empezó!</b>'; txt.textContent = `te esperamos · ${ev().lugar || ''}`; }
+    else if (f.estado === 'paso') { cuenta.textContent = '¡Gracias!'; txt.textContent = 'por venir a la posada'; }
+    else { cuenta.innerHTML = `${f.dias ? `<b>${f.dias}</b>d ` : ''}<b>${f.horas}</b>h <b>${f.minutos}</b>m`; txt.textContent = `para la posada · ${fechaCorta()} · ${horaTxt()}`; }
     pintarContador();
 
     const btn = $('#dock-accion');
@@ -205,6 +220,9 @@
           ${ic('flecha')}
         </a>` : ''}
 
+        ${htmlContador({ tit: 'Faltan', hasta: fechaEvento(), pie: `${fechaLarga()} · ${horaTxt()}`, img: ['santa-patinando.png', 159, 187], fin: '¡Ya empezó!' })}
+        ${tazasAbiertas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Entra al intercambio a más tardar el ${limiteTazasTxt()}`, img: ['santa-costal.png', 119, 178], fin: 'Ya cerró el registro a las tazas', chico: true }) : ''}
+
         <nav class="secciones" aria-label="Más de la posada">
           <a class="seccion" href="#tazas">
             <img class="seccion-img" src="img/santa-regalos.png" alt="" width="132" height="193">
@@ -217,9 +235,6 @@
             ${ic('flecha')}
           </a>
         </nav>
-
-        ${htmlContador({ tit: 'Faltan', hasta: fechaEvento(), pie: `${fechaLarga()} · ${horaTxt()}`, img: ['santa-patinando.png', 159, 187], fin: '¡Ya empezó!' })}
-        ${tazasAbiertas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Entra al intercambio a más tardar el ${limiteTazasTxt()}`, img: ['santa-costal.png', 119, 178], fin: 'Ya cerró el registro a las tazas', chico: true }) : ''}
 
         <section class="tarjeta" id="sec-lugar">
           <div class="fila entre"><h2>Lugar y fecha</h2><img class="adorno" src="img/santa-disco.png" alt="" width="158" height="209"></div>

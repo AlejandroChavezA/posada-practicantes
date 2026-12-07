@@ -8,7 +8,10 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ic = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
-  const iniciales = (nombre) => nombre.trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+  /* Cada persona tiene un dibujo navideño que sale de su id: se ve al azar pero no cambia. Multiplicar por 7 (primo con 11)
+     revuelve el orden, y dentro de cada grupo de 11 ids seguidos (0-10, 11-21…) no se repite ninguno. */
+  const DIBUJOS = ['regalo', 'nieve', 'baston', 'oso', 'calcetin', 'arbol', 'jengibre', 'cascanueces', 'gorro', 'chocolate', 'duende'];
+  const dibujo = (id) => DIBUJOS[(id * 7 + Math.floor(id / DIBUJOS.length) * 3) % DIBUJOS.length];
 
   const guardado = {
     leer(clave, defecto = null) { try { return JSON.parse(localStorage.getItem(clave)) ?? defecto; } catch { return defecto; } },
@@ -257,7 +260,7 @@
           </div>
           ${p.length ? `<div class="rejilla-personas">${p.map((x) => `
             <div class="persona">
-              <span class="avatar">${esc(iniciales(x.nombre))}</span>
+              <span class="avatar"><img src="img/dibujos/${dibujo(x.id)}.png" alt="" loading="lazy"></span>
               <span class="info"><b>${esc(x.nombre)}</b><small>${x.categoria_id ? esc(x.platillo || nombreCategoria(x.categoria_id)) : 'Aún no sabe qué llevar'}</small></span>
               ${x.intercambio ? `<span class="marcas"><span class="chip" title="Entra al intercambio">${ic('taza')}</span></span>` : ''}
             </div>`).join('')}</div>`

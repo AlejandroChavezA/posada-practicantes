@@ -292,7 +292,8 @@ textarea.entrada { min-height: 96px; resize: vertical; line-height: 1.4; }
 .lista li.vacio { background: transparent; border: 2px dashed var(--linea); color: var(--tinta-suave); font-size: 15px; font-weight: 300; }
 
 .persona { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px; background: var(--papel); border: 2px solid var(--linea); }
-.avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--rojo-claro); color: var(--rojo); display: grid; place-content: center; font-family: var(--display); font-size: 18px; flex: none; }
+.avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--crema); border: 2px solid var(--rojo-linea); display: grid; place-items: center; flex: none; }
+.avatar img { width: 72%; height: 72%; object-fit: contain; }
 .persona .info { display: grid; min-width: 0; }
 .persona .info b { font-size: 17px; font-weight: 500; overflow-wrap: anywhere; }
 .persona .info small { color: var(--tinta-suave); font-size: 14px; font-weight: 300; }

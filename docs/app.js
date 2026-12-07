@@ -220,7 +220,6 @@
           ${ic('flecha')}
         </a>` : ''}
 
-        ${htmlContador({ tit: 'Faltan', hasta: fechaEvento(), pie: `${fechaLarga()} · ${horaTxt()}`, img: ['santa-patinando.png', 159, 187], fin: '¡Ya empezó!' })}
         ${tazasAbiertas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Entra al intercambio a más tardar el ${limiteTazasTxt()}`, img: ['santa-costal.png', 119, 178], fin: 'Ya cerró el registro a las tazas', chico: true }) : ''}
 
         <nav class="secciones" aria-label="Más de la posada">

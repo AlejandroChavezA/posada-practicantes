@@ -60,12 +60,13 @@ svg { display: block; }
 .marca b { display: block; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.05; color: var(--rojo); letter-spacing: .01em; }
 
 /* Marco de doble línea fijo: el contenido se desplaza por dentro y el marco nunca se corta. */
-.marco { position: relative; min-height: 0; display: flex; margin: 4px var(--gutter) 12px; border: 2px solid var(--rojo); }
+.marco { position: relative; min-height: 0; margin: 4px var(--gutter) 12px; border: 2px solid var(--rojo); }
 .marco::after {
   content: ""; position: absolute; inset: 5px; z-index: 2; pointer-events: none;
   border: 1px solid var(--rojo-linea); box-shadow: 0 0 0 5px var(--crema);
 }
-main { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px clamp(16px, 3.4vw, 36px) 28px; scroll-padding-top: 22px; }
+/* main ocupa exactamente el interior del marco (posición absoluta: así todos los navegadores, Safari incluido, le dan altura fija y se puede desplazar) */
+main { position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 22px clamp(16px, 3.4vw, 36px) 28px; scroll-padding-top: 22px; }
 main:focus { outline: none; }
 .contenido { max-width: 980px; margin: 0 auto; display: grid; gap: 20px; }
 .angosto { max-width: 640px; }

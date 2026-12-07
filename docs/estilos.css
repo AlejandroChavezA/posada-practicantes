@@ -43,6 +43,12 @@ svg { display: block; }
   height: calc(100dvh - 2 * var(--marco) - env(safe-area-inset-bottom, 0px));
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
   background: var(--crema); border-radius: clamp(12px, 1.6vw, 20px); overflow: hidden;
+  position: relative; isolation: isolate;
+}
+/* Tapiz de Santas y destellos, muy tenue, detrás de las tarjetas */
+.app::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("img/fondo.png") 0 0 / 480px repeat; opacity: .13;
 }
 
 /* ---------- Encabezado ---------- */

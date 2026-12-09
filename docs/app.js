@@ -5,7 +5,7 @@
   const $ = (sel, raiz = document) => raiz.querySelector(sel);
   const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
   const main = $('#vista');
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ic = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
   /* Cada persona tiene un dibujo navideño que sale de su id: se ve al azar pero no cambia. Multiplicar por 7 (primo con 11)
@@ -14,7 +14,7 @@
   const dibujo = (id) => DIBUJOS[(id * 7 + Math.floor(id / DIBUJOS.length) * 3) % DIBUJOS.length];
 
   const guardado = {
-    leer(clave, defecto = null) { try { return JSON.parse(localStorage.getItem(clave)) ?? defecto; } catch { return defecto; } },
+    leer(clave, defecto = null) { try { const v = JSON.parse(localStorage.getItem(clave)); return v == null ? defecto : v; } catch { return defecto; } },
     poner(clave, valor) { try { valor === null ? localStorage.removeItem(clave) : localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* sin almacenamiento */ } },
   };
 
@@ -31,7 +31,7 @@
       r = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/posada`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', apikey: CFG.supabaseKey },
-        body: JSON.stringify({ accion, datos: datos ?? {}, pin: admin ? pinAdmin : null }),
+        body: JSON.stringify({ accion, datos: datos || {}, pin: admin ? pinAdmin : null }),
       });
     } catch { throw new Error('Sin conexión. Revisa tu internet e intenta de nuevo.'); }
     const j = await r.json().catch(() => null);
@@ -155,7 +155,7 @@
 
   function ir() {
     let clave = location.hash.slice(1);
-    const ancla = alias[clave] ?? null;
+    const ancla = alias[clave] || null;
     if (!rutas[clave]) clave = 'inicio';
     const [titulo, vista] = rutas[clave];
     $('#titulo-vista').textContent = titulo;

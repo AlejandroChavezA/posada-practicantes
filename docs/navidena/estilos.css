@@ -594,9 +594,35 @@ main { position: relative; }   /* las guirnaldas se acomodan contra las orillas 
 .titulo-img { position: relative; z-index: 1; margin: 0; width: min(100%, 520px); }
 .titulo-img img { display: block; width: 100%; height: auto; }
 
-/* ---------- Pared de stickers (fotos recortadas sin fondo, con contorno blanco) ---------- */
-.pared-stickers { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 8px 0 14px; }
-.ps {
-  width: var(--w); height: auto; margin: -10px -4px; transform: rotate(var(--r));
+/* ---------- Stickers repartidos por la invitación ---------- */
+/* fotos sin fondo, con contorno blanco, pegadas a las orillas de cada tarjeta */
+main { overflow-x: hidden; }
+body[data-ruta="inicio"] .contenido { --hueco: clamp(78px, 21vw, 140px); gap: var(--hueco); }
+.secciones, #sec-lugar, #sec-lista { position: relative; }
+.pega, .pega-suelta {
+  height: var(--h); width: auto; pointer-events: none;
   filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 5px 5px rgba(80,30,10,.22));
 }
+.pega { position: absolute; z-index: 3; }
+/* asoman por arriba metiéndose un poco a la tarjeta (en la esquina, junto al título), o por abajo solo sobre el relleno */
+.pega.ar { top: 0; transform: translateY(calc(-100% + clamp(18px, 6vw, 50px))) rotate(var(--g)); }
+.pega.ab { bottom: 0; transform: translateY(calc(100% - 14px)) rotate(var(--g)); }
+.pega.iz { left: -8px; }
+.pega.de { right: -8px; }
+.secciones .pega.ar { transform: translateY(calc(-100% + 18px)) rotate(var(--g)); }
+/* «¿Qué llevo?» solo: una fila centrada */
+.secciones.una { grid-template-columns: 1fr; width: 100%; max-width: 560px; justify-self: center; }
+@media (min-width: 721px) {
+  /* en pantalla ancha, los stickers de «¿Qué llevo?» van a los lados de la tarjeta */
+  .secciones .pega.lado { top: 50%; height: min(var(--h), 170px); transform: translateY(-72%) rotate(var(--g)); }
+  #sec-lugar .pega.ar { height: min(var(--h), 170px); }
+  .secciones .pega.lado.iz { left: auto; right: calc(100% + 22px); }
+  .secciones .pega.lado.de { right: auto; left: calc(100% + 22px); }
+  .secciones:not(.una) .pega.lado { display: none; }
+}
+.final { display: flex; justify-content: center; align-items: center; gap: clamp(6px, 3vw, 26px); }
+.pega-suelta { transform: rotate(var(--g)); }
+body[data-ruta="inicio"] .final + .pie { margin-top: calc(24px - var(--hueco)); }
+/* fotos del cartel un poco más grandes */
+.f-hamster { width: clamp(92px, 25vw, 220px); }
+.f-gato { width: clamp(72px, 20vw, 180px); }

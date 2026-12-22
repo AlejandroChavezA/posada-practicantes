@@ -178,6 +178,11 @@
      ['estrella', 5, 84, '18px', 8], ['estrella', 89, 92, '15px', 0]]
       .map(([s, x, y, w, r]) => `<svg class="sticker s-${s}" style="--x:${x}%;--y:${y}%;--w:${w};--r:${r}deg" aria-hidden="true"><use href="#s-${s}"/></svg>`).join('');
 
+  // Stickers (fotos sin fondo) pegados a las orillas de una sección: [foto, ancho, alto, dónde, alto CSS, giro].
+  // dónde: 'ar iz' | 'ar de' (asoman por arriba), 'ab iz' | 'ab de' (asoman por abajo); 'lado' los saca a los lados en pantallas anchas.
+  const pegar = (lista) => lista.map(([f, w, h, donde, alto, g]) =>
+    `<img class="pega ${donde}" src="../img/navidena/${f}.webp" alt="" width="${w}" height="${h}" loading="lazy" style="--h:${alto};--g:${g}deg">`).join('');
+
   function vistaInvitacion() {
     const e = ev();
     const p = estado.personas;
@@ -226,7 +231,8 @@
 
         ${conTazas() && tazasAbiertas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Entra al intercambio a más tardar el ${limiteTazasTxt()}`, img: 'taza', fin: 'Ya cerró el registro a las tazas', chico: true }) : ''}
 
-        <nav class="secciones" aria-label="Más de la posada">
+        <nav class="secciones ${conTazas() ? '' : 'una'}" aria-label="Más de la posada">
+          ${pegar([['perritos', 466, 391, 'ar iz lado', 'clamp(84px, 22vw, 170px)', -6], ['gato-lentes', 276, 440, 'ar de lado', 'clamp(104px, 27vw, 210px)', 5]])}
           ${conTazas() ? `          <a class="seccion" href="#tazas">
             <svg class="cal seccion-img" aria-hidden="true"><use href="#s-taza"/></svg>
             <span class="seccion-txt"><b>Intercambio de tazas</b><small>${sorteoHecho() ? '<b>Sorteo listo</b>: ve a quién le regalas' : `<b>${enTazas}</b> participan · $${esc(e.presupuesto)}`}</small></span>
@@ -239,15 +245,9 @@
           </a>
         </nav>
 
-        <div class="pared-stickers" id="sec-stickers" aria-hidden="true">
-          ${[['munecos', 392, 282, 'min(30%, 200px)', -4], ['perritos', 466, 391, 'min(38%, 250px)', 3], ['copas', 107, 107, 'min(13%, 80px)', -10],
-             ['grinch-santa', 555, 440, 'min(44%, 290px)', -2], ['reno', 206, 340, 'min(20%, 120px)', 6], ['oficina', 462, 440, 'min(42%, 280px)', 2],
-             ['gato-lentes', 276, 440, 'min(26%, 170px)', -5], ['gatito', 125, 150, 'min(17%, 96px)', 8]]
-            .map(([f, w, h, ancho, r]) => `<img class="ps" src="../img/navidena/${f}.webp" alt="" width="${w}" height="${h}" loading="lazy" style="--w:${ancho};--r:${r}deg">`).join('')}
-        </div>
-
         <section class="tarjeta" id="sec-lugar">
-          <div class="fila entre"><h2>Lugar y fecha</h2><img class="adorno foto-adorno" src="../img/navidena/casita.webp" alt="" width="68" height="102"></div>
+          ${pegar([['grinch-santa', 555, 440, 'ar de', 'clamp(100px, 26vw, 200px)', 4], ['reno', 206, 340, 'ab iz', 'clamp(84px, 21vw, 140px)', -7]])}
+          <h2>Lugar y fecha</h2>
           <div class="datos-lugar">
             <div class="dato">${ic('cal')}<span><small>Fecha</small><b>${esc(fechaLarga() || 'Por confirmar')}</b></span></div>
             <div class="dato">${ic('reloj')}<span><small>Hora</small><b>${esc(horaTxt() || 'Por confirmar')}</b></span></div>
@@ -260,7 +260,8 @@
         </section>
 
         <section class="tarjeta" id="sec-lista">
-          <div class="fila entre"><h2>Quién va</h2><img class="adorno foto-adorno" src="../img/navidena/chayanne.webp" alt="" width="298" height="380"></div>
+          ${pegar([['oficina', 462, 440, 'ar de', 'clamp(100px, 26vw, 200px)', -3], ['munecos', 392, 282, 'ab iz', 'clamp(70px, 18vw, 130px)', 5], ['chayanne', 298, 380, 'ab de', 'clamp(84px, 21vw, 140px)', 8]])}
+          <h2>Quién va</h2>
           <div class="cifras">
             <div class="cifra"><b class="num">${p.length}</b><span>${p.length === 1 ? 'apuntado' : 'apuntados'}</span></div>
             ${conTazas() ? `<div class="cifra"><b class="num">${enTazas}</b><span>en el intercambio</span></div>` : ''}
@@ -275,7 +276,11 @@
           : `<p class="suave">Todavía no hay nadie apuntado.</p>${yo ? '' : `<a class="boton" href="#registro">${ic('mas')} Ser la primera persona</a>`}`}
         </section>
 
-        <svg class="cal cheers" aria-hidden="true"><use href="#s-pinata"/></svg>
+        <div class="final" aria-hidden="true">
+          <img class="pega-suelta" src="../img/navidena/gatito.webp" alt="" width="125" height="150" loading="lazy" style="--h:clamp(76px, 19vw, 120px);--g:-8deg">
+          <svg class="cal cheers"><use href="#s-pinata"/></svg>
+          <img class="pega-suelta" src="../img/navidena/copas.webp" alt="" width="107" height="107" loading="lazy" style="--h:clamp(60px, 15vw, 96px);--g:10deg">
+        </div>
         <p class="pie"><a href="#admin">Organización</a></p>
       </div>`;
     $('#ics').addEventListener('click', descargarIcs);

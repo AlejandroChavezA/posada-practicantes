@@ -183,7 +183,7 @@
 
   // Calcomanías alrededor del cartel: [símbolo, izquierda %, arriba %, ancho, giro]
   const calcomanias = () =>
-    [['pinata', -1, 33, 'var(--t-pinata)', -12], ['acebo', 80, 15, 'var(--t-acebo)', 6], ['regalo', 84, 52, 'var(--t-regalo)', 8],
+    [['pinata', -1, 42, 'var(--t-pinata)', -12], ['acebo', 82, 2, 'var(--t-acebo)', 6], ['regalo', 84, 52, 'var(--t-regalo)', 8],
      ['baston', 5, 66, 'var(--t-baston)', -10],
      ['estrella', 4, 21, '16px', 0], ['estrella', 90, 45, '20px', 12], ['estrella', 3, 55, '14px', 0], ['estrella', 91, 66, '16px', 0],
      ['estrella', 5, 84, '18px', 8], ['estrella', 89, 92, '15px', 0]]
@@ -203,13 +203,15 @@
           <svg class="sticker foquitos der" aria-hidden="true"><use href="#s-foquitos"/></svg>
           <svg class="sticker s-mono" aria-hidden="true"><use href="#s-mono"/></svg>
           ${calcomanias()}
+          <img class="foto f-hamster" src="../img/navidena/hamster.webp" alt="" width="248" height="348">
+          <img class="foto f-gato" src="../img/navidena/gato.webp" alt="" width="193" height="212">
           <h1 class="titulo-nav" aria-label="${esc(e.titulo)}">${tituloNavidad(e.titulo)}</h1>
           <div class="cuando">
             ${isNaN(d) ? '<p><b>Fecha por confirmar</b></p>' : `<p><span>${esc(fmt({ weekday: 'long' }))}</span><b>${d.getDate()} de ${esc(fmt({ month: 'long' }))}</b></p>
             <i aria-hidden="true"></i>
             <p><span>A las</span><b>${esc(horaTxt())}</b></p>`}
           </div>
-          <p class="donde">${ic('pin')}<span>${esc(e.lugar || 'Lugar por confirmar')}</span></p>
+          <p class="donde"><img class="casita" src="../img/navidena/casita.webp" alt="" width="68" height="102">${ic('pin')}<span>${esc(e.lugar || 'Lugar por confirmar')}</span></p>
           ${e.invitacion ? `<p class="lema">${esc(e.invitacion)}</p>` : ''}
           <svg class="ondita" viewBox="0 0 120 12" aria-hidden="true"><path d="M3 8Q17 2 31 7T60 7T89 7T117 6"/></svg>
           <p class="cartel-info">Taza de $${esc(e.presupuesto)}${e.limite ? `<br>Apúntate a más tardar el ${esc(limiteTxt())}` : ''}${e.limite_tazas ? `<br>A las tazas, a más tardar el ${esc(limiteTazasTxt())}` : ''}</p>
@@ -218,6 +220,11 @@
               ? (sorteoHecho() ? `<a class="boton" href="#mi">${ic('regalo')} Girar mi ruleta</a>` : `<a class="boton" href="#mi">${ic('yo')} Ver mi registro</a>`)
               : `<a class="boton" href="#registro">${ic('mas')} Me apunto</a>
                  <a class="boton claro" href="#mi">${ic('yo')} Ya me apunté</a>`}
+          </div>
+          <div class="fotos-abajo" aria-hidden="true">
+            <img class="f-senora" src="../img/navidena/senora.webp" alt="" width="315" height="379">
+            <img class="f-perro" src="../img/navidena/perro.webp" alt="" width="233" height="266">
+            <img class="f-grinch" src="../img/navidena/grinch.webp" alt="" width="403" height="473">
           </div>
         </section>
 

@@ -489,3 +489,21 @@ body {
 .ondita path { fill: none; stroke: var(--rojo); stroke-width: 3; stroke-linecap: round; }
 .cartel-nav .cartel-info { font-size: clamp(14px, 3.4vw, 17px); color: var(--tinta-suave); max-width: 46ch; }
 .cartel-nav .acciones-inv { margin-top: 4px; }
+
+/* Fotos de la invitación (recortadas de la imagen que dio el usuario, con su contorno blanco) */
+.foto { position: absolute; height: auto; pointer-events: none; filter: drop-shadow(0 4px 4px rgba(80,30,10,.25)); }
+.f-hamster { left: -4%; top: clamp(50px, 14vw, 150px); width: clamp(72px, 21vw, 190px); transform: rotate(-6deg); }
+.f-gato { right: -3%; top: clamp(62px, 16vw, 170px); width: clamp(58px, 16vw, 150px); transform: rotate(8deg); }
+.donde .casita { height: 1.8em; width: auto; margin-right: 2px; }
+.fotos-abajo {
+  display: flex; justify-content: center; align-items: flex-end; width: 100%; max-width: 640px;
+  margin: 8px 0 -18px; /* llega hasta abajo del cartel */
+}
+.fotos-abajo img { height: auto; filter: drop-shadow(0 4px 4px rgba(80,30,10,.22)); }
+.f-senora { width: 35%; transform: rotate(-4deg); position: relative; z-index: 1; }
+.f-perro { width: 25%; margin: 0 -3%; position: relative; z-index: 2; }
+.f-grinch { width: 40%; transform: rotate(3deg); }
+@media (max-width: 720px) {
+  /* en celular la fila de fotos usa también el margen del cartel */
+  .fotos-abajo { width: calc(100% + 2 * clamp(30px, 11vw, 120px)); max-width: none; margin-left: calc(-1 * clamp(30px, 11vw, 120px)); margin-right: calc(-1 * clamp(30px, 11vw, 120px)); }
+}

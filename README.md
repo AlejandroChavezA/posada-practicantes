@@ -38,3 +38,12 @@ Entra a `#admin` (o al enlace «Organización» al pie de la invitación) con el
 - **Sorteo**: arma un solo círculo (cada quien le regala al siguiente), así nadie se toca a sí mismo. Repetirlo cambia todas las parejas. Si borras a alguien después del sorteo, el círculo se cierra solo.
 - **Comida**: categorías con cupo; las llenas aparecen apagadas.
 - Quien está en el sorteo no puede darse de baja solo: le pide a la organización que lo borre.
+
+## Posada Navideña (segunda página)
+
+Vive en `docs/navidena/` y se ve en `…/posada-practicantes/navidena/`. Usa el mismo proyecto de Supabase pero con datos aparte:
+
+1. En **SQL Editor → New query**, pega todo `supabase/navidena.sql` y dale **Run**.
+2. Pon su PIN de organización (puede ser distinto al de practicantes): `select navidena_interno.cambiar_pin('tu-pin');`
+
+Organización está en `…/navidena/#admin`.

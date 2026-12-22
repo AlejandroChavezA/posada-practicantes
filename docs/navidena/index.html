@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C8202F">
+  <title>Posada Navideña</title>
+  <link rel="preload" href="../fonts/abril-fatface-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css?v=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C8202F'/%3E%3Cpath d='M16 4v24M4 16h24M9 9l4 4M23 9l-4 4M9 23l4-4M23 23l-4-4' stroke='%23FBF6EC' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="destello" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 2v36M2 20h36M10 10l5 5M30 10l-5 5M10 30l5-5M30 30l-5-5"/></symbol>
+    <symbol id="i-sobre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-taza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 2.5c-.6 1 .6 1.8 0 3M12 2.5c-.6 1 .6 1.8 0 3"/></symbol>
+    <symbol id="i-olla" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5"/><path d="M9 7.5a3 3 0 0 1 6 0"/><path d="M12 4.5V3"/><path d="M1.5 12.5H3M21 12.5h1.5"/></symbol>
+    <symbol id="i-gente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-yo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-estrella" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5 14 9h6.5l-5.3 4 2 6.5L12 15.6l-5.2 3.9 2-6.5L3.5 9H10z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-regalo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5C10.5 5 7 4.5 7 6.8 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-1.7 0 1.7-5 1.7-5 1.7z"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-borrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+
+    <!-- Adornos tipo calcomanía de la Posada Navideña -->
+    <symbol id="s-estrella" viewBox="0 0 40 40"><path d="M20 2C21.5 14 26 18.5 38 20 26 21.5 21.5 26 20 38 18.5 26 14 21.5 2 20 14 18.5 18.5 14 20 2Z" fill="#EDBE54" stroke="#B07A1E" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="s-mono" viewBox="0 0 120 74"><path d="M58 34 38 70l9-4 4 8 11-36ZM62 34l20 36-9-4-4 8-11-36Z" fill="#C8202F" stroke="#8E1520" stroke-width="2" stroke-linejoin="round"/><path d="M60 31C45 4 13 4 10 22c-2 17 30 19 50 9ZM60 31C75 4 107 4 110 22c2 17-30 19-50 9Z" fill="#C8202F" stroke="#8E1520" stroke-width="2" stroke-linejoin="round"/><path d="M52 27C42 14 24 12 20 20M68 27c10-13 28-15 32-7" fill="none" stroke="#E8505A" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="60" cy="31" rx="9" ry="8" fill="#C8202F" stroke="#8E1520" stroke-width="2"/></symbol>
+    <symbol id="s-foquitos" viewBox="0 0 300 50"><path d="M0 8Q75 34 150 14T300 8" fill="none" stroke="#3B3A2E" stroke-width="2"/><g transform="translate(30 16.6)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#3E7A47"/><ellipse cx="0" cy="13" rx="5.5" ry="8" fill="#FBE08A" stroke="#C9A23C" stroke-width="1.4"/><ellipse cx="-1.5" cy="10.5" rx="1.6" ry="3" fill="#FFF8DC"/></g><g transform="translate(75 22.5)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#3E7A47"/><ellipse cx="0" cy="13" rx="5.5" ry="8" fill="#FBE08A" stroke="#C9A23C" stroke-width="1.4"/><ellipse cx="-1.5" cy="10.5" rx="1.6" ry="3" fill="#FFF8DC"/></g><g transform="translate(120 20.2)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#3E7A47"/><ellipse cx="0" cy="13" rx="5.5" ry="8" fill="#FBE08A" stroke="#C9A23C" stroke-width="1.4"/><ellipse cx="-1.5" cy="10.5" rx="1.6" ry="3" fill="#FFF8DC"/></g><g transform="translate(180 7.4)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#3E7A47"/><ellipse cx="0" cy="13" rx="5.5" ry="8" fill="#FBE08A" stroke="#C9A23C" stroke-width="1.4"/><ellipse cx="-1.5" cy="10.5" rx="1.6" ry="3" fill="#FFF8DC"/></g><g transform="translate(225 2.5)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#3E7A47"/><ellipse cx="0" cy="13" rx="5.5" ry="8" fill="#FBE08A" stroke="#C9A23C" stroke-width="1.4"/><ellipse cx="-1.5" cy="10.5" rx="1.6" ry="3" fill="#FFF8DC"/></g><g transform="translate(270 3.8)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#3E7A47"/><ellipse cx="0" cy="13" rx="5.5" ry="8" fill="#FBE08A" stroke="#C9A23C" stroke-width="1.4"/><ellipse cx="-1.5" cy="10.5" rx="1.6" ry="3" fill="#FFF8DC"/></g></symbol>
+    <symbol id="s-acebo" viewBox="0 0 80 56"><path d="M38 30C30 14 14 8 4 12c6 4 4 10 10 12-4 4 0 10 6 8 2 6 10 6 18-2Z" fill="#2F7A3E" stroke="#1E4F27" stroke-width="1.8" stroke-linejoin="round"/><path d="M42 28c10-16 26-20 36-14-6 3-4 9-10 10 4 5-2 10-7 7-3 6-11 6-19-3Z" fill="#2F7A3E" stroke="#1E4F27" stroke-width="1.8" stroke-linejoin="round"/><path d="M36 28C28 20 18 16 10 15M44 26c8-8 18-11 26-11" fill="none" stroke="#7DBB7A" stroke-width="1.4" stroke-linecap="round"/><g fill="#C8202F" stroke="#8E1520" stroke-width="1.5"><circle cx="35" cy="36" r="6.5"/><circle cx="47" cy="37" r="6.5"/><circle cx="41" cy="47" r="6.5"/></g><g fill="#fff" opacity=".8"><circle cx="33" cy="34" r="1.6"/><circle cx="45" cy="35" r="1.6"/><circle cx="39" cy="45" r="1.6"/></g></symbol>
+    <symbol id="s-regalo" viewBox="0 0 70 70"><rect x="8" y="27" width="54" height="40" rx="3" fill="#3E7A47" stroke="#1E4F27" stroke-width="2"/><rect x="4" y="18" width="62" height="12" rx="3" fill="#4C9257" stroke="#1E4F27" stroke-width="2"/><g fill="#F3EBD9"><circle cx="17" cy="38" r="2"/><circle cx="52" cy="38" r="2"/><circle cx="17" cy="56" r="2"/><circle cx="52" cy="56" r="2"/><circle cx="24" cy="47" r="2"/><circle cx="45" cy="47" r="2"/></g><rect x="31" y="18" width="8" height="49" fill="#C8202F"/><path d="M35 18C24 2 9 9 21 18ZM35 18C46 2 61 9 49 18Z" fill="#C8202F" stroke="#8E1520" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="s-baston" viewBox="0 0 50 92"><path d="M34 86V28a12 12 0 0 0-24 0v5" fill="none" stroke="#8E1520" stroke-width="12" stroke-linecap="round"/><path d="M34 86V28a12 12 0 0 0-24 0v5" fill="none" stroke="#FFFBF4" stroke-width="8.5" stroke-linecap="round"/><path d="M34 86V28a12 12 0 0 0-24 0v5" fill="none" stroke="#C8202F" stroke-width="8.5" stroke-dasharray="5 6"/><path d="M34 46c-9-8-16-4-12 2 3 3 12-2 12-2Zm0 0c9-8 16-4 12 2-3 3-12-2-12-2Z" fill="#C8202F" stroke="#8E1520" stroke-width="1.5"/><path d="M33 48l-5 12M35 48l5 12" stroke="#C8202F" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="s-gorro" viewBox="0 0 80 64"><path d="M14 48C18 22 34 6 56 10c10 2 16 10 18 22-6-6-12-8-18-4 2 8 2 14 0 20Z" fill="#C8202F" stroke="#8E1520" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="44" width="56" height="14" rx="7" fill="#FFFBF4" stroke="#D9CBB5" stroke-width="1.6"/><circle cx="72" cy="34" r="7" fill="#FFFBF4" stroke="#D9CBB5" stroke-width="1.6"/></symbol>
+    <symbol id="s-pinata" viewBox="-6 -4 112 112"><path d="M50.0 8.0L47.8 -0.7" stroke="#E94B8A" stroke-width="2.4" stroke-linecap="round"/><path d="M50.0 8.0L50.0 -1.0" stroke="#F7C948" stroke-width="2.4" stroke-linecap="round"/><path d="M50.0 8.0L52.2 -0.7" stroke="#4FA3E0" stroke-width="2.4" stroke-linecap="round"/><path d="M91.8 38.4L99.5 33.6" stroke="#E94B8A" stroke-width="2.4" stroke-linecap="round"/><path d="M91.8 38.4L100.4 35.6" stroke="#F7C948" stroke-width="2.4" stroke-linecap="round"/><path d="M91.8 38.4L100.8 37.8" stroke="#4FA3E0" stroke-width="2.4" stroke-linecap="round"/><path d="M75.9 87.6L82.8 93.3" stroke="#E94B8A" stroke-width="2.4" stroke-linecap="round"/><path d="M75.9 87.6L81.2 94.9" stroke="#F7C948" stroke-width="2.4" stroke-linecap="round"/><path d="M75.9 87.6L79.2 96.0" stroke="#4FA3E0" stroke-width="2.4" stroke-linecap="round"/><path d="M24.1 87.6L20.8 96.0" stroke="#E94B8A" stroke-width="2.4" stroke-linecap="round"/><path d="M24.1 87.6L18.8 94.9" stroke="#F7C948" stroke-width="2.4" stroke-linecap="round"/><path d="M24.1 87.6L17.2 93.3" stroke="#4FA3E0" stroke-width="2.4" stroke-linecap="round"/><path d="M8.2 38.4L-0.8 37.8" stroke="#E94B8A" stroke-width="2.4" stroke-linecap="round"/><path d="M8.2 38.4L-0.4 35.6" stroke="#F7C948" stroke-width="2.4" stroke-linecap="round"/><path d="M8.2 38.4L0.5 33.6" stroke="#4FA3E0" stroke-width="2.4" stroke-linecap="round"/><path d="M42.2 39.2L50.0 8.0L57.8 39.2Z" fill="#F7C948" stroke="#8E1520" stroke-width="1.5" stroke-linejoin="round"/><path d="M59.7 40.6L91.8 38.4L64.6 55.5Z" fill="#4FA3E0" stroke="#8E1520" stroke-width="1.5" stroke-linejoin="round"/><path d="M63.9 57.7L75.9 87.6L51.2 67.0Z" fill="#F08A3C" stroke="#8E1520" stroke-width="1.5" stroke-linejoin="round"/><path d="M48.8 67.0L24.1 87.6L36.1 57.7Z" fill="#6BBF59" stroke="#8E1520" stroke-width="1.5" stroke-linejoin="round"/><path d="M35.4 55.5L8.2 38.4L40.3 40.6Z" fill="#9B6FD3" stroke="#8E1520" stroke-width="1.5" stroke-linejoin="round"/><circle cx="50" cy="52" r="17" fill="#F48FB1" stroke="#8E1520" stroke-width="1.5"/><circle cx="50" cy="52" r="9" fill="#F7C948"/><circle cx="50" cy="52" r="4" fill="#C8202F"/><circle cx="63.0" cy="52.0" r="2.6" fill="#4FA3E0"/><circle cx="56.5" cy="63.3" r="2.6" fill="#4FA3E0"/><circle cx="43.5" cy="63.3" r="2.6" fill="#4FA3E0"/><circle cx="37.0" cy="52.0" r="2.6" fill="#4FA3E0"/><circle cx="43.5" cy="40.7" r="2.6" fill="#4FA3E0"/><circle cx="56.5" cy="40.7" r="2.6" fill="#4FA3E0"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <a class="marca" href="#inicio" aria-label="Ir al inicio">
+      <span class="marca-sello"><svg aria-hidden="true"><use href="#s-estrella"/></svg></span>
+      <span><small data-titulo>Posada Navideña</small><b id="titulo-vista">Inicio</b></span>
+    </a>
+  </header>
+
+  <main id="vista" tabindex="-1"></main>
+
+  <nav class="dock" aria-label="Navegación">
+    <a class="redondo" href="#inicio"><svg aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+    <div class="dock-centro">
+      <div class="reloj num" id="cuenta">--</div>
+      <div class="fecha" id="cuenta-txt">para la posada</div>
+    </div>
+    <a class="redondo resalte" id="dock-accion" href="#registro"><svg aria-hidden="true"><use href="#i-mas"/></svg><span>Me apunto</span></a>
+  </nav>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+<script src="../config.js?v=6"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

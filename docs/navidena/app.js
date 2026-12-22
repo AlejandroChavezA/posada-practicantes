@@ -250,6 +250,17 @@
           </a>
         </nav>
 
+        <section class="tarjeta galeria" id="sec-galeria">
+          <div class="fila entre"><h2>Así nos vamos a poner</h2><img class="adorno-ancho" src="../img/navidena/munecos.webp" alt="" width="392" height="282"></div>
+          <div class="polaroids">
+            <img class="foto f-copas" src="../img/navidena/copas.webp" alt="" width="107" height="107">
+            ${[['perritos', 'Los más puntuales', -3], ['grinch-santa', 'El Grinch sí viene', 2.5], ['gato-lentes', 'Tú llegando', 2], ['oficina', 'Cómo vamos a terminar', -2.5]]
+              .map(([f, pie, r]) => `<figure class="polaroid" style="--r:${r}deg"><img src="../img/navidena/${f}.webp" alt="" width="560" height="560" loading="lazy"><figcaption>${pie}</figcaption></figure>`).join('')}
+            <img class="foto f-reno" src="../img/navidena/reno.webp" alt="" width="206" height="340">
+            <img class="foto f-gatito" src="../img/navidena/gatito.webp" alt="" width="125" height="150">
+          </div>
+        </section>
+
         <section class="tarjeta" id="sec-lugar">
           <div class="fila entre"><h2>Lugar y fecha</h2><img class="adorno foto-adorno" src="../img/navidena/casita.webp" alt="" width="68" height="102"></div>
           <div class="datos-lugar">
@@ -264,7 +275,7 @@
         </section>
 
         <section class="tarjeta" id="sec-lista">
-          <div class="fila entre"><h2>Quién va</h2><img class="adorno foto-adorno" src="../img/navidena/hamster.webp" alt="" width="248" height="348"></div>
+          <div class="fila entre"><h2>Quién va</h2><img class="adorno foto-adorno" src="../img/navidena/chayanne.webp" alt="" width="298" height="380"></div>
           <div class="cifras">
             <div class="cifra"><b class="num">${p.length}</b><span>${p.length === 1 ? 'apuntado' : 'apuntados'}</span></div>
             <div class="cifra"><b class="num">${enTazas}</b><span>en el intercambio</span></div>

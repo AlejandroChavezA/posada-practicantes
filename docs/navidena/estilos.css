@@ -572,22 +572,27 @@ body {
 .foco { fill: #FBE08A; }
 
 
-/* ---------- Invitación: textos recortados de la invitación original y guirnaldas ---------- */
-/* Dos parábolas que salen de las esquinas de arriba (a ~130° de la orilla) y se juntan en el moño */
-.guirnalda { position: absolute; top: -6px; width: calc(50% + 16px); height: auto; aspect-ratio: 500 / 150; pointer-events: none; overflow: visible; z-index: 0; }
-.guirnalda.izq { left: -16px; }
-.guirnalda.der { right: -16px; transform: scaleX(-1); }
-.cartel-nav { padding-top: calc(14vw + 30px); }
-@supports (width: 1cqi) { .cartel-nav { padding-top: calc(14cqi + 30px); } }
-.s-mono { z-index: 1; }
-/* los cuatro recortes guardan la proporción que tenían en la invitación */
-.textos-inv { position: relative; z-index: 1; width: min(100%, 520px); display: grid; justify-items: center; gap: clamp(10px, 2.4vw, 20px); }
-.textos-inv h1 { margin: 0; width: 100%; }
-.textos-inv img { display: block; height: auto; }
-.t-titulo { width: 100%; }
-.t-cuando { width: 69%; }
-.t-donde { width: 49%; }
-.t-lema { width: 80%; }
+/* ---------- Invitación: título recortado de la invitación original, guirnaldas y moño ---------- */
+body[data-ruta="inicio"] .top { display: none; }   /* la invitación no lleva encabezado */
+/* cada pieza fija en su fila: sin esto, al esconder el encabezado main se sube a la fila «auto» y la página deja de desplazarse */
+.top { grid-row: 1; }
+main { grid-row: 2; }
+.dock { grid-row: 3; }
+main { position: relative; }   /* las guirnaldas se acomodan contra las orillas de main y se desplazan con el contenido */
+:root { --mono-mitad: clamp(50px, 12vw, 96px); }
+/* Dos parábolas, cada una pegada a su esquina de arriba (salen a ~130° de la orilla) y sin tocarse: el moño va en medio */
+.guirnalda { position: absolute; top: 0; width: calc(50% - var(--mono-mitad) - 12px); height: auto; aspect-ratio: 500 / 150; pointer-events: none; overflow: visible; z-index: 0; }
+.guirnalda.izq { left: 0; }
+.guirnalda.der { right: 0; transform: scaleX(-1); }
+.mono-centro {
+  position: absolute; top: -2px; left: 50%; width: calc(2 * var(--mono-mitad)); height: auto; aspect-ratio: 120 / 74; transform: translateX(-50%); z-index: 1; pointer-events: none; overflow: visible;
+  filter: drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 3px 3px rgba(80,30,10,.22));
+}
+/* espacio arriba del cartel para que las luces (que cuelgan según el ancho) no tapen el título */
+.cartel-nav { padding-top: calc(11.5vw + 22px); }
+@supports (width: 1cqi) { .cartel-nav { padding-top: calc(11.5vw + 22px); } }
+.titulo-img { position: relative; z-index: 1; margin: 0; width: min(100%, 520px); }
+.titulo-img img { display: block; width: 100%; height: auto; }
 
 /* ---------- Pared de stickers (fotos recortadas sin fondo, con contorno blanco) ---------- */
 .pared-stickers { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 8px 0 14px; }

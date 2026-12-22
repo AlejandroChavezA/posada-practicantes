@@ -162,6 +162,7 @@
     if (!rutas[clave] || (clave === 'tazas' && !conTazas())) clave = 'inicio';
     const [titulo, vista] = rutas[clave];
     $('#titulo-vista').textContent = titulo;
+    document.body.dataset.ruta = clave;   // en la invitación se esconde el encabezado (ver estilos.css)
     main.scrollTop = 0;
     vista();
     main.focus({ preventScroll: true });
@@ -171,7 +172,7 @@
   /* ---------- Invitación: el cartel navideño ---------- */
   // Calcomanías alrededor del cartel: [símbolo, izquierda %, arriba %, ancho, giro]
   const calcomanias = () =>
-    [['pinata', -1, 42, 'var(--t-pinata)', -12], ['acebo', 82, 2, 'var(--t-acebo)', 6], ['regalo', 84, 52, 'var(--t-regalo)', 8],
+    [['pinata', -1, 42, 'var(--t-pinata)', -12], ['regalo', 84, 52, 'var(--t-regalo)', 8],
      ['baston', 5, 66, 'var(--t-baston)', -10],
      ['estrella', 4, 21, '16px', 0], ['estrella', 90, 45, '20px', 12], ['estrella', 3, 55, '14px', 0], ['estrella', 91, 66, '16px', 0],
      ['estrella', 5, 84, '18px', 8], ['estrella', 89, 92, '15px', 0]]
@@ -185,21 +186,24 @@
     const libres = estado.categorias.reduce((s, c) => s + (c.cupo > 0 ? Math.max(0, c.cupo - c.ocupados) : 0), 0);
     const mapa = e.mapa || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.direccion || e.lugar)}`;
     main.innerHTML = `
+      <svg class="guirnalda izq" aria-hidden="true"><use href="#s-guirnalda"/></svg>
+      <svg class="guirnalda der" aria-hidden="true"><use href="#s-guirnalda"/></svg>
+      <svg class="mono-centro" aria-hidden="true"><use href="#s-mono"/></svg>
       <div class="contenido">
         <section class="cartel-nav">
-          <svg class="guirnalda izq" aria-hidden="true"><use href="#s-guirnalda"/></svg>
-          <svg class="guirnalda der" aria-hidden="true"><use href="#s-guirnalda"/></svg>
-          <svg class="sticker s-mono" aria-hidden="true"><use href="#s-mono"/></svg>
           ${calcomanias()}
           <img class="foto f-hamster" src="../img/navidena/hamster.webp" alt="" width="248" height="348">
           <img class="foto f-gato" src="../img/navidena/gato.webp" alt="" width="193" height="212">
-          <!-- Los textos son recortes de la invitación original, para conservar sus letras -->
-          <div class="textos-inv">
-            <h1><img class="t-titulo" src="../img/navidena/titulo.webp" alt="${esc(e.titulo)}" width="588" height="339"></h1>
-            <img class="t-cuando" src="../img/navidena/cuando.webp" alt="${esc(isNaN(d) ? '' : `${fmt({ weekday: 'long' })} ${d.getDate()} de ${fmt({ month: 'long' })}, a las ${horaTxt()}`)}" width="408" height="88">
-            <img class="t-donde" src="../img/navidena/donde.webp" alt="${esc(e.lugar)}" width="288" height="128">
-            <img class="t-lema" src="../img/navidena/lema.webp" alt="${esc(e.invitacion)}" width="469" height="200">
+          <!-- El título es el recorte de la invitación original, para conservar sus letras; lo demás es texto -->
+          <h1 class="titulo-img"><img src="../img/navidena/titulo.webp" alt="${esc(e.titulo)}" width="588" height="339"></h1>
+          <div class="cuando">
+            ${isNaN(d) ? '<p><b>Fecha por confirmar</b></p>' : `<p><span>${esc(fmt({ weekday: 'long' }))}</span><b>${d.getDate()} de ${esc(fmt({ month: 'long' }))}</b></p>
+            <i aria-hidden="true"></i>
+            <p><span>A las</span><b>${esc(horaTxt())}</b></p>`}
           </div>
+          <p class="donde"><img class="casita" src="../img/navidena/casita.webp" alt="" width="68" height="102">${ic('pin')}<span>${esc(e.lugar || 'Lugar por confirmar')}</span></p>
+          ${e.invitacion ? `<p class="lema">${esc(e.invitacion)}</p>` : ''}
+          <svg class="ondita" viewBox="0 0 120 12" aria-hidden="true"><path d="M3 8Q17 2 31 7T60 7T89 7T117 6"/></svg>
           <div class="acciones-inv">
             ${yo
               ? (conTazas() && sorteoHecho() ? `<a class="boton" href="#mi">${ic('regalo')} Girar mi ruleta</a>` : `<a class="boton" href="#mi">${ic('yo')} Ver mi registro</a>`)

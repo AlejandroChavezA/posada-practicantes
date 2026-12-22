@@ -507,3 +507,69 @@ body {
   /* en celular la fila de fotos usa también el margen del cartel */
   .fotos-abajo { width: calc(100% + 2 * clamp(30px, 11vw, 120px)); max-width: none; margin-left: calc(-1 * clamp(30px, 11vw, 120px)); margin-right: calc(-1 * clamp(30px, 11vw, 120px)); }
 }
+
+/* ---------- Componentes con el estilo de la invitación: calcomanías, cuadros, rojo/verde/dorado ---------- */
+.cal { overflow: visible; filter: drop-shadow(1.4px 0 0 #fff) drop-shadow(-1.4px 0 0 #fff) drop-shadow(0 1.4px 0 #fff) drop-shadow(0 -1.4px 0 #fff) drop-shadow(0 3px 3px rgba(80,30,10,.2)); }
+.adorno.cal { width: 78px; height: 78px; }
+.adorno.centro.cal { width: 120px; height: 120px; }
+.cheers.cal { width: 110px; height: 110px; }
+.foto-adorno { filter: drop-shadow(0 3px 3px rgba(80,30,10,.22)); }
+.contador-santa.cal { height: clamp(70px, 14vw, 120px); }
+.contador.chico .contador-santa.cal { height: clamp(52px, 9vw, 80px); }
+.ruleta-santa.cal { height: clamp(40px, 9vw, 56px); top: -14px; transform: rotate(14deg); }
+.aviso-sorteo-img .cal { width: 46px; height: 46px; filter: none; }
+
+/* botones: pastilla con contorno blanco de calcomanía y cuadritos */
+.boton {
+  border-radius: 999px; border: 3px solid #fff; color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.18);
+  background-color: var(--rojo);
+  background-image: linear-gradient(90deg, rgba(255,255,255,.06) 50%, transparent 0), linear-gradient(rgba(255,255,255,.06) 50%, transparent 0);
+  background-size: 16px 16px;
+  box-shadow: 0 0 0 2px var(--rojo-hondo), 0 6px 0 2px var(--rojo-hondo), 0 10px 14px rgba(80,30,10,.18);
+}
+.boton:hover:not(:disabled) { background-color: #B81C2A; }
+.boton:not(:disabled):active { transform: translateY(4px); box-shadow: 0 0 0 2px var(--rojo-hondo), 0 2px 0 2px var(--rojo-hondo); }
+.boton.claro { background-color: var(--papel); background-image: none; color: var(--verde-hondo); text-shadow: none; box-shadow: 0 0 0 2px var(--verde), 0 6px 0 2px var(--verde), 0 10px 14px rgba(30,79,39,.14); }
+.boton.claro:hover:not(:disabled) { background-color: #EEF5EC; }
+.boton.claro:not(:disabled):active { box-shadow: 0 0 0 2px var(--verde), 0 2px 0 2px var(--verde); }
+.boton.peligro { background-color: var(--papel); background-image: none; color: var(--rojo-hondo); text-shadow: none; box-shadow: 0 0 0 2px var(--rojo-linea), 0 6px 0 2px var(--rojo-linea); }
+.boton.peligro:hover:not(:disabled) { background-color: var(--rojo-claro); }
+.boton:disabled { background-color: var(--crema-hondo); background-image: none; color: #A89C92; text-shadow: none; box-shadow: 0 0 0 2px var(--linea), 0 5px 0 2px var(--linea); }
+.boton.mini { border-radius: 999px; border-width: 2.5px; box-shadow: 0 0 0 2px var(--rojo-hondo), 0 4px 0 2px var(--rojo-hondo); }
+.boton.mini.claro { box-shadow: 0 0 0 2px var(--verde), 0 4px 0 2px var(--verde); }
+.boton.mini.peligro { box-shadow: 0 0 0 2px var(--rojo-linea), 0 4px 0 2px var(--rojo-linea); }
+
+/* tarjetas y enlaces: esquinas redondas y contorno de calcomanía */
+.tarjeta, .ruleta { border-radius: 24px; border: 2px solid var(--linea); box-shadow: 0 8px 18px rgba(80,30,10,.06); }
+.seccion { border: 3px solid #fff; border-radius: 24px; background: var(--papel); box-shadow: 0 0 0 2px var(--rojo), 0 8px 16px rgba(80,30,10,.1); }
+.seccion + .seccion { box-shadow: 0 0 0 2px var(--verde), 0 8px 16px rgba(30,79,39,.1); }
+.seccion + .seccion > svg:last-child, .seccion + .seccion .seccion-txt small b { color: var(--verde); }
+.seccion:hover, .seccion:focus-visible { background: var(--papel); transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 0 0 2px var(--rojo), 0 12px 20px rgba(80,30,10,.16); }
+.seccion + .seccion:hover, .seccion + .seccion:focus-visible { box-shadow: 0 0 0 2px var(--verde), 0 12px 20px rgba(30,79,39,.16); }
+.aviso-sorteo { border-radius: 24px; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--rojo-hondo), 0 6px 0 2px var(--rojo-hondo); }
+.cifra { border-radius: 18px; }
+.cifra:nth-child(2) b { color: var(--verde); }
+.cifra:nth-child(3) b { color: var(--dorado); }
+.persona { border-radius: 18px; }
+.opcion { border-radius: 16px; }
+.opcion[aria-pressed="true"] { border-color: var(--verde); background: #EEF5EC; box-shadow: inset 0 0 0 2px var(--verde); }
+.opcion[aria-pressed="true"] b { color: var(--verde-hondo); }
+.entrada { border-radius: 16px; }
+.entrada:focus { border-color: var(--verde); box-shadow: 0 0 0 4px #DDEBDA; }
+.nota { border-radius: 16px; }
+.revela { border-radius: 24px; }
+
+/* contador: recuadro de calcomanía con línea dorada y cifras de cuadros */
+.contador { border-radius: 24px; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--verde), inset 0 0 0 5px var(--papel), inset 0 0 0 6.5px var(--dorado), 0 8px 16px rgba(30,79,39,.1); }
+.contador-cifras > div {
+  border-radius: 16px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.2); box-shadow: inset 0 -4px 0 rgba(0,0,0,.14);
+  background-image: linear-gradient(90deg, rgba(255,255,255,.16) 50%, transparent 0), linear-gradient(rgba(255,255,255,.16) 50%, transparent 0);
+  background-size: 12px 12px;
+}
+.contador-cifras > div:nth-child(2) { background-color: var(--verde); }
+
+/* ruleta: rojo, crema y verde, con foquitos amarillos y borde verde */
+.gajo-c { fill: var(--verde); }
+.txt-c { fill: var(--papel); }
+.borde-ruleta { fill: var(--verde-hondo); }
+.foco { fill: #FBE08A; }

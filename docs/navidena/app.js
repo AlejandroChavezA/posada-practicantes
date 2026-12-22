@@ -110,7 +110,7 @@
     const valido = hasta && !isNaN(hasta);
     return `
       <section class="contador${chico ? ' chico' : ''}" ${valido ? `data-hasta="${hasta.getTime()}"` : ''} data-fin="${esc(valido ? fin : 'Fecha por confirmar')}" aria-label="${esc(tit)}">
-        ${img ? `<img class="contador-santa" src="../img/${img[0]}" alt="" width="${img[1]}" height="${img[2]}">` : ''}
+        ${img ? `<svg class="contador-santa cal" aria-hidden="true"><use href="#s-${img}"/></svg>` : ''}
         <div class="contador-cuerpo">
           <p class="contador-tit">${esc(tit)}</p>
           <div class="contador-cifras">
@@ -230,28 +230,28 @@
 
         ${sorteoHecho() ? `
         <a class="aviso-sorteo" href="#mi">
-          <span class="aviso-sorteo-img"><img src="../img/santa-lazo.png" alt="" width="126" height="211"></span>
+          <span class="aviso-sorteo-img"><svg class="cal " aria-hidden="true"><use href="#s-regalo"/></svg></span>
           <span class="seccion-txt"><b>¡Ya se hizo el sorteo!</b><small>Entra con tu clave y gira la ruleta para ver quién te tocó.</small></span>
           ${ic('flecha')}
         </a>` : ''}
 
-        ${tazasAbiertas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Entra al intercambio a más tardar el ${limiteTazasTxt()}`, img: ['santa-costal.png', 119, 178], fin: 'Ya cerró el registro a las tazas', chico: true }) : ''}
+        ${tazasAbiertas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Entra al intercambio a más tardar el ${limiteTazasTxt()}`, img: 'taza', fin: 'Ya cerró el registro a las tazas', chico: true }) : ''}
 
         <nav class="secciones" aria-label="Más de la posada">
           <a class="seccion" href="#tazas">
-            <img class="seccion-img" src="../img/santa-regalos.png" alt="" width="132" height="193">
+            <svg class="cal seccion-img" aria-hidden="true"><use href="#s-taza"/></svg>
             <span class="seccion-txt"><b>Intercambio de tazas</b><small>${sorteoHecho() ? '<b>Sorteo listo</b>: ve a quién le regalas' : `<b>${enTazas}</b> participan · $${esc(e.presupuesto)}`}</small></span>
             ${ic('flecha')}
           </a>
           <a class="seccion" href="#comida">
-            <img class="seccion-img" src="../img/santa-brindis.png" alt="" width="130" height="193">
+            <svg class="cal seccion-img" aria-hidden="true"><use href="#s-olla"/></svg>
             <span class="seccion-txt"><b>¿Qué llevo?</b><small>${libres ? `Quedan <b>${libres}</b> lugares en la comida` : 'Todo cubierto'}</small></span>
             ${ic('flecha')}
           </a>
         </nav>
 
         <section class="tarjeta" id="sec-lugar">
-          <div class="fila entre"><h2>Lugar y fecha</h2><img class="adorno" src="../img/santa-disco.png" alt="" width="158" height="209"></div>
+          <div class="fila entre"><h2>Lugar y fecha</h2><img class="adorno foto-adorno" src="../img/navidena/casita.webp" alt="" width="68" height="102"></div>
           <div class="datos-lugar">
             <div class="dato">${ic('cal')}<span><small>Fecha</small><b>${esc(fechaLarga() || 'Por confirmar')}</b></span></div>
             <div class="dato">${ic('reloj')}<span><small>Hora</small><b>${esc(horaTxt() || 'Por confirmar')}</b></span></div>
@@ -264,7 +264,7 @@
         </section>
 
         <section class="tarjeta" id="sec-lista">
-          <div class="fila entre"><h2>Quién va</h2><img class="adorno" src="../img/santa-luces.png" alt="" width="172" height="213"></div>
+          <div class="fila entre"><h2>Quién va</h2><img class="adorno foto-adorno" src="../img/navidena/hamster.webp" alt="" width="248" height="348"></div>
           <div class="cifras">
             <div class="cifra"><b class="num">${p.length}</b><span>${p.length === 1 ? 'apuntado' : 'apuntados'}</span></div>
             <div class="cifra"><b class="num">${enTazas}</b><span>en el intercambio</span></div>
@@ -279,7 +279,7 @@
           : `<p class="suave">Todavía no hay nadie apuntado.</p>${yo ? '' : `<a class="boton" href="#registro">${ic('mas')} Ser la primera persona</a>`}`}
         </section>
 
-        <img class="cheers" src="../img/cheers.png" alt="" width="534" height="256">
+        <svg class="cal cheers" aria-hidden="true"><use href="#s-pinata"/></svg>
         <p class="pie"><a href="#admin">Organización</a></p>
       </div>`;
     $('#ics').addEventListener('click', descargarIcs);
@@ -410,7 +410,7 @@
   function registroListo(r) {
     main.innerHTML = `
       <div class="contenido angosto">
-        <img class="adorno centro" src="../img/santa-regalos2.png" alt="" width="144" height="214">
+        <svg class="cal adorno centro" aria-hidden="true"><use href="#s-regalo"/></svg>
         <div class="revela">
           <span class="ic">${ic('check')}</span>
           <small>¡Listo, ${esc(r.nombre.split(' ')[0])}! Ya estás apuntado. Folio #${String(r.id).padStart(3, '0')}</small>
@@ -432,7 +432,7 @@
     const reglas = (e.reglas || '').split('\n').map((x) => x.trim()).filter(Boolean);
     main.innerHTML = `
       <div class="contenido">
-        ${!sorteoHecho() && cierreTazas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Apúntate al intercambio a más tardar el ${limiteTazasTxt()} (11:59 p.m.)`, img: ['santa-costal.png', 119, 178], fin: 'Ya cerró el registro a las tazas. Si te faltó, avísale a quien organiza.' }) : ''}
+        ${!sorteoHecho() && cierreTazas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Apúntate al intercambio a más tardar el ${limiteTazasTxt()} (11:59 p.m.)`, img: 'taza', fin: 'Ya cerró el registro a las tazas. Si te faltó, avísale a quien organiza.' }) : ''}
         <div class="cifras">
           <div class="cifra"><b class="num">${enTazas.length}</b><span>personas participan</span></div>
           <div class="cifra"><b class="num clave">$${esc(e.presupuesto)}</b><span>presupuesto por taza</span></div>
@@ -440,7 +440,7 @@
         </div>
         <div class="rejilla-2">
           <section class="tarjeta">
-            <div class="fila entre"><h2>¿Cómo funciona?</h2><img class="adorno" src="../img/santa-coupe.png" alt="" width="138" height="209"></div>
+            <div class="fila entre"><h2>¿Cómo funciona?</h2><svg class="cal adorno" aria-hidden="true"><use href="#s-taza"/></svg></div>
             <ol class="reglas">
               <li>Te apuntas${e.limite_tazas ? ` a más tardar el <b>${esc(limiteTazasTxt())}</b>` : ''} y dejas pistas de lo que te gusta.</li>
               <li>Quien organiza hace el sorteo: a cada quien le toca alguien distinto, sin repetirse.</li>
@@ -591,7 +591,7 @@
     const pista = mio.amigo.pista ? `<b>Sus pistas:</b> ${esc(mio.amigo.pista)}` : 'No dejó pistas. ¡Sorpréndele!';
     return `
       <section class="ruleta">
-        <img class="ruleta-santa" src="../img/santa-lazo.png" alt="" width="126" height="211">
+        <svg class="cal ruleta-santa" aria-hidden="true"><use href="#s-gorro"/></svg>
         <h2>Tu ruleta</h2>
         <p class="suave">Gírala para ver a quién le regalas tu taza. Cuida que nadie esté viendo.</p>
         <div class="ruleta-rueda">

@@ -67,7 +67,8 @@ insert into navidena_interno.evento (clave, valor) values
   ('reglas', E'Envuélvela y ponle el nombre de quien la recibe.\nPuede llevar algo adentro: café, dulces o una planta.\nSe entrega el día de la posada.'),
   ('limite', '2026-12-25'),
   ('limite_tazas', '2026-12-24'),
-  ('sorteo', '0')
+  ('sorteo', '0'),
+  ('tazas', '0')               -- intercambio de tazas: '1' prendido, '0' apagado (no aparece en la página)
 on conflict (clave) do nothing;
 
 insert into navidena_interno.categorias (nombre, cupo, orden)
@@ -306,7 +307,7 @@ begin
       when 'admin_evento' then
         for campo, maximo in
           select * from (values ('titulo', 60), ('fecha', 10), ('hora', 5), ('lugar', 100), ('direccion', 200), ('mapa', 500),
-                                ('invitacion', 600), ('presupuesto', 10), ('limite', 10), ('limite_tazas', 10)) as t(campo, maximo)
+                                ('invitacion', 600), ('presupuesto', 10), ('limite', 10), ('limite_tazas', 10), ('tazas', 1)) as t(campo, maximo)
         loop
           if d ? campo then
             insert into navidena_interno.evento (clave, valor) values (campo, navidena_interno.texto(d, campo, maximo))
@@ -320,6 +321,9 @@ begin
         e := navidena_interno.evento_json();
         if coalesce(e ->> 'fecha', '') !~ '^\d{4}-\d{2}-\d{2}$' or coalesce(e ->> 'hora', '') !~ '^\d{2}:\d{2}$' then
           perform navidena_interno.fallar('Revisa la fecha y la hora.');
+        end if;
+        if coalesce(e ->> 'tazas', '0') not in ('0', '1') then
+          perform navidena_interno.fallar('El intercambio de tazas solo puede estar prendido o apagado.');
         end if;
         if coalesce(e ->> 'mapa', '') <> '' and (e ->> 'mapa') !~* '^https?://' then
           perform navidena_interno.fallar('El enlace del mapa debe empezar con https://');

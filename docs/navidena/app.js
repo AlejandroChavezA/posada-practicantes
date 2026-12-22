@@ -67,6 +67,8 @@
   /* ---------- Fechas ---------- */
   const ev = () => estado.evento;
   const sorteoHecho = () => ev().sorteo === '1';
+  // El intercambio de tazas se prende y apaga desde Organización (evento.tazas = '1'); apagado, no aparece en ningún lado.
+  const conTazas = () => ev().tazas === '1';
   function fechaEvento() { return new Date(`${ev().fecha}T${ev().hora || '00:00'}:00`); }
   const fmt = (op, d = fechaEvento()) => (isNaN(d) ? '' : new Intl.DateTimeFormat('es-MX', op).format(d));
   const fechaLarga = () => fmt({ weekday: 'long', day: 'numeric', month: 'long' });
@@ -157,7 +159,7 @@
   function ir() {
     let clave = location.hash.slice(1);
     const ancla = alias[clave] || null;
-    if (!rutas[clave]) clave = 'inicio';
+    if (!rutas[clave] || (clave === 'tazas' && !conTazas())) clave = 'inicio';
     const [titulo, vista] = rutas[clave];
     $('#titulo-vista').textContent = titulo;
     main.scrollTop = 0;
@@ -167,20 +169,6 @@
   }
 
   /* ---------- Invitación: el cartel navideño ---------- */
-  // Título con letras de cuadros rojos, verdes y doradas, un poco chuecas, y un gorrito en la última letra de la primera palabra.
-  function tituloNavidad(titulo) {
-    const tonos = ['l-rojo', 'l-verde', 'l-dorado', 'l-rojo', 'l-verde', 'l-rojo', 'l-dorado'];
-    let k = 0;
-    return (titulo || 'Posada').trim().split(/\s+/).map((palabra, n) => {
-      const letras = Array.from(palabra);
-      return `<span class="palabra">${letras.map((ch, m) => {
-        k++;
-        const gorro = n === 0 && m === letras.length - 1 ? '<svg class="gorrito" aria-hidden="true"><use href="#s-gorro"/></svg>' : '';
-        return `<span class="letra ${tonos[k % tonos.length]}" style="--r:${((k * 37) % 9) - 4}deg">${esc(ch)}${gorro}</span>`;
-      }).join('')}</span>`;
-    }).join(' ');
-  }
-
   // Calcomanías alrededor del cartel: [símbolo, izquierda %, arriba %, ancho, giro]
   const calcomanias = () =>
     [['pinata', -1, 42, 'var(--t-pinata)', -12], ['acebo', 82, 2, 'var(--t-acebo)', 6], ['regalo', 84, 52, 'var(--t-regalo)', 8],
@@ -199,25 +187,22 @@
     main.innerHTML = `
       <div class="contenido">
         <section class="cartel-nav">
-          <svg class="sticker foquitos izq" aria-hidden="true"><use href="#s-foquitos"/></svg>
-          <svg class="sticker foquitos der" aria-hidden="true"><use href="#s-foquitos"/></svg>
+          <svg class="guirnalda izq" aria-hidden="true"><use href="#s-guirnalda"/></svg>
+          <svg class="guirnalda der" aria-hidden="true"><use href="#s-guirnalda"/></svg>
           <svg class="sticker s-mono" aria-hidden="true"><use href="#s-mono"/></svg>
           ${calcomanias()}
           <img class="foto f-hamster" src="../img/navidena/hamster.webp" alt="" width="248" height="348">
           <img class="foto f-gato" src="../img/navidena/gato.webp" alt="" width="193" height="212">
-          <h1 class="titulo-nav" aria-label="${esc(e.titulo)}">${tituloNavidad(e.titulo)}</h1>
-          <div class="cuando">
-            ${isNaN(d) ? '<p><b>Fecha por confirmar</b></p>' : `<p><span>${esc(fmt({ weekday: 'long' }))}</span><b>${d.getDate()} de ${esc(fmt({ month: 'long' }))}</b></p>
-            <i aria-hidden="true"></i>
-            <p><span>A las</span><b>${esc(horaTxt())}</b></p>`}
+          <!-- Los textos son recortes de la invitación original, para conservar sus letras -->
+          <div class="textos-inv">
+            <h1><img class="t-titulo" src="../img/navidena/titulo.webp" alt="${esc(e.titulo)}" width="588" height="339"></h1>
+            <img class="t-cuando" src="../img/navidena/cuando.webp" alt="${esc(isNaN(d) ? '' : `${fmt({ weekday: 'long' })} ${d.getDate()} de ${fmt({ month: 'long' })}, a las ${horaTxt()}`)}" width="408" height="88">
+            <img class="t-donde" src="../img/navidena/donde.webp" alt="${esc(e.lugar)}" width="288" height="128">
+            <img class="t-lema" src="../img/navidena/lema.webp" alt="${esc(e.invitacion)}" width="469" height="200">
           </div>
-          <p class="donde"><img class="casita" src="../img/navidena/casita.webp" alt="" width="68" height="102">${ic('pin')}<span>${esc(e.lugar || 'Lugar por confirmar')}</span></p>
-          ${e.invitacion ? `<p class="lema">${esc(e.invitacion)}</p>` : ''}
-          <svg class="ondita" viewBox="0 0 120 12" aria-hidden="true"><path d="M3 8Q17 2 31 7T60 7T89 7T117 6"/></svg>
-          <p class="cartel-info">Taza de $${esc(e.presupuesto)}${e.limite ? `<br>Apúntate a más tardar el ${esc(limiteTxt())}` : ''}${e.limite_tazas ? `<br>A las tazas, a más tardar el ${esc(limiteTazasTxt())}` : ''}</p>
           <div class="acciones-inv">
             ${yo
-              ? (sorteoHecho() ? `<a class="boton" href="#mi">${ic('regalo')} Girar mi ruleta</a>` : `<a class="boton" href="#mi">${ic('yo')} Ver mi registro</a>`)
+              ? (conTazas() && sorteoHecho() ? `<a class="boton" href="#mi">${ic('regalo')} Girar mi ruleta</a>` : `<a class="boton" href="#mi">${ic('yo')} Ver mi registro</a>`)
               : `<a class="boton" href="#registro">${ic('mas')} Me apunto</a>
                  <a class="boton claro" href="#mi">${ic('yo')} Ya me apunté</a>`}
           </div>
@@ -228,21 +213,21 @@
           </div>
         </section>
 
-        ${sorteoHecho() ? `
+        ${conTazas() && sorteoHecho() ? `
         <a class="aviso-sorteo" href="#mi">
           <span class="aviso-sorteo-img"><svg class="cal " aria-hidden="true"><use href="#s-regalo"/></svg></span>
           <span class="seccion-txt"><b>¡Ya se hizo el sorteo!</b><small>Entra con tu clave y gira la ruleta para ver quién te tocó.</small></span>
           ${ic('flecha')}
         </a>` : ''}
 
-        ${tazasAbiertas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Entra al intercambio a más tardar el ${limiteTazasTxt()}`, img: 'taza', fin: 'Ya cerró el registro a las tazas', chico: true }) : ''}
+        ${conTazas() && tazasAbiertas() ? htmlContador({ tit: 'Cierre de tazas en', hasta: cierreTazas(), pie: `Entra al intercambio a más tardar el ${limiteTazasTxt()}`, img: 'taza', fin: 'Ya cerró el registro a las tazas', chico: true }) : ''}
 
         <nav class="secciones" aria-label="Más de la posada">
-          <a class="seccion" href="#tazas">
+          ${conTazas() ? `          <a class="seccion" href="#tazas">
             <svg class="cal seccion-img" aria-hidden="true"><use href="#s-taza"/></svg>
             <span class="seccion-txt"><b>Intercambio de tazas</b><small>${sorteoHecho() ? '<b>Sorteo listo</b>: ve a quién le regalas' : `<b>${enTazas}</b> participan · $${esc(e.presupuesto)}`}</small></span>
             ${ic('flecha')}
-          </a>
+          </a>` : ''}
           <a class="seccion" href="#comida">
             <svg class="cal seccion-img" aria-hidden="true"><use href="#s-olla"/></svg>
             <span class="seccion-txt"><b>¿Qué llevo?</b><small>${libres ? `Quedan <b>${libres}</b> lugares en la comida` : 'Todo cubierto'}</small></span>
@@ -250,16 +235,12 @@
           </a>
         </nav>
 
-        <section class="tarjeta galeria" id="sec-galeria">
-          <div class="fila entre"><h2>Así nos vamos a poner</h2><img class="adorno-ancho" src="../img/navidena/munecos.webp" alt="" width="392" height="282"></div>
-          <div class="polaroids">
-            <img class="foto f-copas" src="../img/navidena/copas.webp" alt="" width="107" height="107">
-            ${[['perritos', 'Los más puntuales', -3], ['grinch-santa', 'El Grinch sí viene', 2.5], ['gato-lentes', 'Tú llegando', 2], ['oficina', 'Cómo vamos a terminar', -2.5]]
-              .map(([f, pie, r]) => `<figure class="polaroid" style="--r:${r}deg"><img src="../img/navidena/${f}.webp" alt="" width="560" height="560" loading="lazy"><figcaption>${pie}</figcaption></figure>`).join('')}
-            <img class="foto f-reno" src="../img/navidena/reno.webp" alt="" width="206" height="340">
-            <img class="foto f-gatito" src="../img/navidena/gatito.webp" alt="" width="125" height="150">
-          </div>
-        </section>
+        <div class="pared-stickers" id="sec-stickers" aria-hidden="true">
+          ${[['munecos', 392, 282, 'min(30%, 200px)', -4], ['perritos', 466, 391, 'min(38%, 250px)', 3], ['copas', 107, 107, 'min(13%, 80px)', -10],
+             ['grinch-santa', 555, 440, 'min(44%, 290px)', -2], ['reno', 206, 340, 'min(20%, 120px)', 6], ['oficina', 462, 440, 'min(42%, 280px)', 2],
+             ['gato-lentes', 276, 440, 'min(26%, 170px)', -5], ['gatito', 125, 150, 'min(17%, 96px)', 8]]
+            .map(([f, w, h, ancho, r]) => `<img class="ps" src="../img/navidena/${f}.webp" alt="" width="${w}" height="${h}" loading="lazy" style="--w:${ancho};--r:${r}deg">`).join('')}
+        </div>
 
         <section class="tarjeta" id="sec-lugar">
           <div class="fila entre"><h2>Lugar y fecha</h2><img class="adorno foto-adorno" src="../img/navidena/casita.webp" alt="" width="68" height="102"></div>
@@ -278,14 +259,14 @@
           <div class="fila entre"><h2>Quién va</h2><img class="adorno foto-adorno" src="../img/navidena/chayanne.webp" alt="" width="298" height="380"></div>
           <div class="cifras">
             <div class="cifra"><b class="num">${p.length}</b><span>${p.length === 1 ? 'apuntado' : 'apuntados'}</span></div>
-            <div class="cifra"><b class="num">${enTazas}</b><span>en el intercambio</span></div>
+            ${conTazas() ? `<div class="cifra"><b class="num">${enTazas}</b><span>en el intercambio</span></div>` : ''}
             <div class="cifra"><b class="num">${p.filter((x) => x.categoria_id).length}</b><span>ya saben qué llevar</span></div>
           </div>
           ${p.length ? `<div class="rejilla-personas">${p.map((x) => `
             <div class="persona">
               <span class="avatar"><img src="../img/dibujos/${dibujo(x.id)}.png" alt="" loading="lazy"></span>
               <span class="info"><b>${esc(x.nombre)}</b><small>${x.categoria_id ? esc(x.platillo || nombreCategoria(x.categoria_id)) : 'Aún no sabe qué llevar'}</small></span>
-              ${x.intercambio ? `<span class="marcas"><span class="chip" title="Entra al intercambio">${ic('taza')}</span></span>` : ''}
+              ${conTazas() && x.intercambio ? `<span class="marcas"><span class="chip" title="Entra al intercambio">${ic('taza')}</span></span>` : ''}
             </div>`).join('')}</div>`
           : `<p class="suave">Todavía no hay nadie apuntado.</p>${yo ? '' : `<a class="boton" href="#registro">${ic('mas')} Ser la primera persona</a>`}`}
         </section>
@@ -305,6 +286,7 @@
       <label class="campo"><span>Tu nombre</span><small>Nombre y apellido, como te conocen en la planta.</small>
         <input class="entrada" name="nombre" maxlength="60" autocomplete="name" value="${esc(f.nombre)}" required></label>` : ''}
 
+      ${conTazas() ? `
       <div class="campo"><span>¿Entras al intercambio de tazas?</span>
         ${bloqueado
           ? `<div class="nota alerta">${ic('taza')}<span>El sorteo ya se hizo. Si quieres entrar, avísale a quien organiza para repetirlo.</span></div>`
@@ -317,7 +299,7 @@
 
       <label class="campo" data-bloque-pista ${f.intercambio && !bloqueado ? '' : 'hidden'}><span>Pistas para quien te regale</span>
         <small>¿Café o té? Colores, series, algo que te guste. Solo lo verá tu amigo secreto.</small>
-        <textarea class="entrada" name="pista" maxlength="200" placeholder="Ej. Tomo mucho té, me gusta el verde y los gatos">${esc(f.pista)}</textarea></label>
+        <textarea class="entrada" name="pista" maxlength="200" placeholder="Ej. Tomo mucho té, me gusta el verde y los gatos">${esc(f.pista)}</textarea></label>` : ''}
 
       <div class="campo"><span>¿Qué vas a llevar a la comida?</span>
         <small>Elige una categoría; las que ya se llenaron aparecen apagadas.</small>
@@ -391,7 +373,7 @@
         <h2>¿Todo bien?</h2>
         <ul class="lista">
           <li>${ic('yo')} <b>${esc(f.nombre.trim())}</b></li>
-          <li>${ic('taza')} ${f.intercambio ? 'Entro al intercambio de tazas' : 'No entro al intercambio'}</li>
+          ${conTazas() ? `<li>${ic('taza')} ${f.intercambio ? 'Entro al intercambio de tazas' : 'No entro al intercambio'}</li>` : ''}
           <li>${ic('olla')} ${f.categoria_id ? `${esc(f.platillo)} <span class="quien">${esc(nombreCategoria(f.categoria_id))}</span>` : 'Aún no sé qué llevar'}</li>
         </ul>
         <p class="error-txt" id="err"></p>
@@ -405,7 +387,7 @@
       const boton = e.currentTarget;
       boton.disabled = true;
       try {
-        const r = await api('registrar', { nombre: f.nombre, intercambio: f.intercambio, pista: f.intercambio ? f.pista : '', categoria_id: f.categoria_id, platillo: f.platillo });
+        const r = await api('registrar', { nombre: f.nombre, intercambio: conTazas() && f.intercambio, pista: conTazas() && f.intercambio ? f.pista : '', categoria_id: f.categoria_id, platillo: f.platillo });
         yo = { id: r.id, codigo: r.codigo, nombre: r.nombre };
         guardado.poner('navidena-yo', yo);
         formReg = null;
@@ -513,7 +495,7 @@
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Posada//ES', 'BEGIN:VEVENT',
       `UID:posada-${e.fecha}@navidena`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(inicio)}`, `DTEND:${f(fin)}`,
       `SUMMARY:${limpio(e.titulo)}`, `LOCATION:${limpio([e.lugar, e.direccion].filter(Boolean).join(', '))}`,
-      `DESCRIPTION:${limpio(`Intercambio de tazas ($${e.presupuesto}). ${e.invitacion}`)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      `DESCRIPTION:${limpio(conTazas() ? `Intercambio de tazas ($${e.presupuesto}). ${e.invitacion}` : e.invitacion)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     a.download = 'posada-navidena.ics'; a.click();
@@ -532,7 +514,9 @@
     }
     const f = { intercambio: mio.intercambio, pista: mio.pista, categoria_id: mio.categoria_id, platillo: mio.platillo, enSorteo: mio.en_sorteo, categoriaOriginal: mio.categoria_id };
     let amigo = '';
-    if (mio.amigo) {
+    if (!conTazas()) {
+      amigo = '';
+    } else if (mio.amigo) {
       amigo = htmlRuleta(mio);
     } else if (mio.intercambio && sorteoHecho()) {
       amigo = `<div class="nota alerta">${ic('taza')}<span>Te apuntaste después del sorteo. Avísale a quien organiza para que lo repita contigo adentro.</span></div>`;
@@ -554,7 +538,7 @@
         </div>
       </div>`;
 
-    if (mio.amigo) enlazarRuleta(mio.amigo.nombre);
+    if (conTazas() && mio.amigo) enlazarRuleta(mio.amigo.nombre);
 
     const form = $('#form-mi');
     enlazarFormulario(form, f);
@@ -717,7 +701,7 @@
           <div class="cifra"><b class="num">${p.filter((x) => x.categoria_id).length}</b><span>con comida asignada</span></div>
         </div>
 
-        <section class="tarjeta">
+        ${conTazas() ? `        <section class="tarjeta">
           <div class="fila entre"><h2>Sorteo de tazas</h2><span class="chip ${sorteoHecho() ? 'ok' : ''}">${sorteoHecho() ? `${ic('check')} Hecho` : 'Pendiente'}</span></div>
           ${sorteoHecho() && fuera.length ? `<div class="nota alerta">${ic('taza')}<span>${plural(fuera.length, 'persona entró', 'personas entraron')} al intercambio después del sorteo: ${esc(fuera.map((x) => x.nombre).join(', '))}. Repite el sorteo para incluirlas.</span></div>` : ''}
           <p class="suave chico">El sorteo arma un solo círculo: cada quien le regala a otra persona y nadie se toca a sí mismo. Repetirlo cambia todas las parejas.</p>
@@ -726,7 +710,7 @@
             ${sorteoHecho() ? `<button class="boton mini peligro" id="deshacer" data-confirma="¿Seguro? Toca otra vez">Deshacer sorteo</button>` : ''}
           </div>
           ${enTazas.length < 3 ? '<p class="suave chico">Se necesitan al menos 3 personas en el intercambio.</p>' : ''}
-        </section>
+        </section>` : ''}
 
         <section class="tarjeta">
           <div class="fila entre"><h2>Personas</h2>
@@ -758,6 +742,8 @@
             <label class="campo"><span>Dirección</span><input class="entrada" name="direccion" maxlength="200" value="${esc(e.direccion)}" placeholder="Calle, número, colonia, ciudad"></label>
             <label class="campo"><span>Enlace de mapa (opcional)</span><small>Si lo dejas vacío, se busca la dirección en Google Maps.</small><input class="entrada" name="mapa" maxlength="500" value="${esc(e.mapa)}" placeholder="https://maps.app.goo.gl/…"></label>
             <label class="campo"><span>Texto de la invitación</span><textarea class="entrada" name="invitacion" maxlength="600">${esc(e.invitacion)}</textarea></label>
+            <label class="campo"><span>Intercambio de tazas</span><small>Apagado, no se ve en la página: ni el enlace, ni el contador, ni las preguntas al apuntarse.</small>
+              <select class="entrada" name="tazas"><option value="0" ${conTazas() ? '' : 'selected'}>Apagado</option><option value="1" ${conTazas() ? 'selected' : ''}>Prendido</option></select></label>
             <div class="rejilla-2">
               <label class="campo"><span>Presupuesto de taza ($)</span><input class="entrada" name="presupuesto" inputmode="numeric" maxlength="10" value="${esc(e.presupuesto)}"></label>
               <label class="campo"><span>Límite para entrar a las tazas</span><input class="entrada" type="date" name="limite_tazas" value="${esc(e.limite_tazas)}"></label>
